@@ -45,7 +45,7 @@ export default function HeroSection() {
         <div className="flex items-center gap-4 mb-8">
           <div className="w-6 md:w-8 h-px bg-blue-400/40" />
           <span className="font-liber text-[10px] text-blue-400/50 tracking-[0.4em] uppercase">
-            01 — Portfolio 2025
+            01 — Portfolio {new Date().getFullYear()}
           </span>
         </div>
 

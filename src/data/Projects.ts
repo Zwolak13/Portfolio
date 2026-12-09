@@ -1,13 +1,75 @@
+import OOL_IMG from '../assets/IMG/ool2.webp';
+import OOL_HOVER_IMG from '../assets/IMG/ool1.png';
+import YAMA_IMG from '../assets/IMG/yama1.webp';
+import YAMA_HOVER_IMG from '../assets/IMG/yama2.webp';
+import MARRAM_IMG from '../assets/IMG/marram1.webp';
+import VEGGIE_IMG from '../assets/IMG/veggieheist.webp';
+
 interface ProjectsProps {
   name: string;
   descritpion: string;
+  long_description?: string;
+  quote?: string;
+  image?: string;
+  hover_image?: string;
   github_link?: string;
   itchio_link?: string;
+  roblox_link?: string;
   live_link?: string;
   stack: string[];
 }
 
-const projects: ProjectsProps[] = [
+const currentProjects: ProjectsProps[] = [
+  {
+    name: 'Out of Line',
+    descritpion: 'An interactive, Escher-inspired piece about being different',
+    long_description:
+      'You wake up in an endless hall of impossible staircases. Grey figures walk the same paths, every day, every year. You are the only yellow one, and at some point you have to decide whether to keep walking in line, or jump. A personal project about being bullied for not fitting in, and learning that being different was never the flaw.',
+    quote: "Being different isn't a flaw. It's the part of you nobody else can copy.",
+    image: OOL_IMG,
+    hover_image: OOL_HOVER_IMG,
+    live_link: 'https://outofline.pages.dev',
+    stack: ['Next.js', 'Three.js', 'React Three Fiber', 'Audio', 'Storytelling'],
+  },
+  {
+    name: 'Veggie Heist',
+    descritpion: 'My first Roblox game: steal eggs, hatch them, upgrade, roll stats and breed',
+    long_description:
+      'A first attempt at building a full Roblox game loop: stealing eggs from other players, hatching and upgrading creatures, rolling stats and breeding them into stronger ones.',
+    image: VEGGIE_IMG,
+    roblox_link: 'https://www.roblox.com/pl/games/79034509601820/Veggie-Heist',
+    stack: ['Roblox', 'Luau', 'Game Design'],
+  },
+  {
+    name: 'Yama Sushi',
+    descritpion: 'Sushi restaurant site as a scroll-driven walk through a low-poly mountain shrine',
+    long_description:
+      'Scrolling moves the camera up a path in a Japanese mountain setting; the menu, delivery and visit details appear along the way, between torii gates and the shrine.',
+    image: YAMA_IMG,
+    hover_image: YAMA_HOVER_IMG,
+    live_link: 'https://yama-sushit-template.pages.dev',
+    stack: ['Next.js', 'React Three Fiber', 'Three.js', 'Scroll Animation'],
+  },
+  {
+    name: 'Marram Records',
+    descritpion: 'One-page site for a fictional vinyl label on the Polish Baltic coast',
+    long_description:
+      'Torn paper, collage and hand-cut edges: a template whose visual language is literal for a record label. Sections tear open as you scroll and the shelf of covers becomes a catalogue of square record sleeves.',
+    image: MARRAM_IMG,
+    live_link: 'https://marram-template.pages.dev',
+    stack: ['Next.js', 'React', 'Scroll Animation', 'Tailwind'],
+  },
+  {
+    name: 'Backlog.gg',
+    descritpion: 'Filmweb-style service for games: track, rate and review your library',
+    long_description:
+      'Game tracker and library manager with user profiles, ratings and live online status over WebSockets.',
+    github_link: 'https://github.com/Zwolak13/Backlog.gg',
+    stack: ['Next.js', 'TypeScript', 'Django', 'Django Channels', 'shadcn/ui'],
+  },
+];
+
+const oldProjects: ProjectsProps[] = [
   {
     name: 'CarBrowser',
     descritpion: 'Desktop app + REST API for browsing CEPiK vehicle registry data',
@@ -47,5 +109,5 @@ const projects: ProjectsProps[] = [
   },
 ];
 
-export default projects;
+export { currentProjects, oldProjects };
 export type { ProjectsProps };

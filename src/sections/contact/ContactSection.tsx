@@ -52,12 +52,14 @@ export default function ContactSection() {
             <span className="font-geist text-[#e8e5df]/50 text-lg md:text-xl">zwolak</span>
           </div>
         </div>
-
-        <div className="mt-16 md:absolute md:bottom-8 md:left-0 md:right-0 md:px-14 lg:px-28 flex justify-between items-end">
-          <span className="font-liber text-[8px] text-[#e8e5df]/10 tracking-[0.4em]">© 2025 DAWID ZWOLAK</span>
-          <span className="font-liber text-[8px] text-[#e8e5df]/8 tracking-[0.3em] hidden md:block">REACT + VITE + TAILWIND</span>
-        </div>
       </div>
+
+      <footer className="absolute z-10 bottom-6 left-0 right-0 pl-8 pr-8 md:pl-14 md:pr-40 lg:pl-28 lg:pr-48 flex justify-between items-end">
+        <span className="font-liber text-[9px] text-[#e8e5df]/25 tracking-[0.4em]">
+          © {new Date().getFullYear()} DAWID ZWOLAK
+        </span>
+        <span className="font-liber text-[8px] text-[#e8e5df]/15 tracking-[0.3em] hidden md:block">REACT + VITE + TAILWIND</span>
+      </footer>
     </section>
   );
 }

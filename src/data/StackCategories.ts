@@ -6,15 +6,15 @@ interface StackCategory {
 const stackCategories: StackCategory[] = [
   {
     label: 'Languages',
-    items: ['Python', 'JavaScript', 'TypeScript', 'C++', 'C#', 'Java'],
+    items: ['Python', 'JavaScript', 'TypeScript', 'C++', 'C#', 'Java', 'Luau'],
   },
   {
     label: 'Frontend',
-    items: ['HTML', 'CSS', 'Tailwind', 'React', 'React Native', 'Next.js'],
+    items: ['HTML', 'CSS', 'Tailwind', 'React', 'React Native', 'Next.js', 'Three.js', 'React Three Fiber'],
   },
   {
     label: 'Backend',
-    items: ['.NET', 'ASP.NET Core', 'REST API'],
+    items: ['.NET', 'ASP.NET Core', 'Django', 'REST API', 'WebSockets'],
   },
   {
     label: 'Database',
@@ -26,7 +26,7 @@ const stackCategories: StackCategory[] = [
   },
   {
     label: 'Environments',
-    items: ['VS Code', 'IntelliJ IDEA', 'Unity'],
+    items: ['VS Code', 'IntelliJ IDEA', 'Unity', 'Roblox Studio'],
   },
 ];
 

@@ -1,4 +1,4 @@
-import MEPNG from '../../assets/IMG/me.png';
+import ME_IMG from '../../assets/IMG/me.webp';
 import education from '../../data/Education';
 
 export default function AboutSection() {
@@ -9,9 +9,9 @@ export default function AboutSection() {
     >
       <div className="hidden md:block relative w-[38%] h-full shrink-0" style={{ minHeight: '100vh' }}>
         <img
-          src={MEPNG}
+          src={ME_IMG}
           alt="Dawid Zwolak"
-          className="w-full h-full object-cover object-top"
+          className="w-full h-full object-cover object-[50%_35%]"
           style={{ filter: 'grayscale(100%) brightness(0.5)' }}
         />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, transparent 60%, #090909)' }} />

@@ -43,6 +43,12 @@ export default function App() {
   useEffect(() => {
     if (isMobile) return;
     const onWheel = (e: WheelEvent) => {
+      const scroller = e.target instanceof Element ? e.target.closest('.inner-scroll') : null;
+      if (scroller && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        const canScrollDown = scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1;
+        const canScrollUp = scroller.scrollTop > 0;
+        if ((e.deltaY > 0 && canScrollDown) || (e.deltaY < 0 && canScrollUp)) return;
+      }
       e.preventDefault();
       if (lockedRef.current) return;
       lockedRef.current = true;
