@@ -97,7 +97,7 @@ export default function App() {
             style={{ cursor: 'none', background: 'none', border: 'none', padding: 0, display: 'flex', alignItems: 'center', gap: 10 }}
           >
             <span style={{
-              fontFamily: '"Libertinus Mono", monospace',
+              fontFamily: 'monospace',
               fontSize: 9, letterSpacing: '0.3em',
               color: panel === i ? 'rgb(96,165,250)' : 'rgba(232,229,223,0.18)',
               transition: 'color 0.3s',

@@ -19,7 +19,7 @@ export default function ProjectsShowcase() {
       <div className="md:w-[40%] shrink-0 flex flex-col justify-center pl-6 pr-6 md:pl-14 lg:pl-28 md:pr-10 pt-20 pb-8 md:py-0">
         <SectionLabel />
         <h2
-          className="font-geist font-black text-[#e8e5df] leading-[0.88] tracking-tight mt-6"
+          className="font-display font-black text-[#e8e5df] leading-[0.88] tracking-tight mt-6"
           style={{ fontSize: 'clamp(2rem, 4vw, 4.2rem)' }}
         >
           Projects.
@@ -38,11 +38,11 @@ export default function ProjectsShowcase() {
                   onMouseEnter={() => setActiveIndex(i)}
                   className="w-full flex items-baseline gap-4 py-2 text-left group"
                 >
-                  <span className={`font-liber text-[9px] tracking-widest w-5 transition-colors ${isActive ? 'text-blue-400' : 'text-[#e8e5df]/15'}`}>
+                  <span className={`font-label text-[9px] tracking-widest w-5 transition-colors ${isActive ? 'text-blue-400' : 'text-[#e8e5df]/15'}`}>
                     {pad(i + 1)}
                   </span>
                   <span
-                    className={`font-geist font-bold tracking-tight transition-all duration-300 ${
+                    className={`font-display font-bold tracking-tight transition-all duration-300 ${
                       isActive ? 'text-[#e8e5df] translate-x-1' : 'text-[#e8e5df]/25 group-hover:text-[#e8e5df]/50'
                     }`}
                     style={{ fontSize: 'clamp(1.1rem, 1.8vw, 1.7rem)' }}
@@ -73,14 +73,14 @@ export default function ProjectsShowcase() {
               )}
             </div>
             <div className="mt-6 flex items-start justify-between gap-6">
-              <h3 className="font-geist font-black text-[#e8e5df] text-2xl md:text-3xl tracking-tight">{active.name}</h3>
+              <h3 className="font-display font-black text-[#e8e5df] text-2xl md:text-3xl tracking-tight">{active.name}</h3>
               <ProjectLinks project={active} isLabelled />
             </div>
-            <p className="font-geist text-[14px] leading-[1.8] text-[#e8e5df]/45 mt-3 max-w-2xl">
+            <p className="font-display text-[14px] leading-[1.8] text-[#e8e5df]/45 mt-3 max-w-2xl">
               {active.long_description ?? active.descritpion}
             </p>
             {active.quote && (
-              <p className="font-geist italic text-[13px] text-yellow-300/65 border-l border-yellow-300/30 pl-3 mt-4 max-w-2xl">
+              <p className="font-display italic text-[13px] text-yellow-300/65 border-l border-yellow-300/30 pl-3 mt-4 max-w-2xl">
                 {active.quote}
               </p>
             )}

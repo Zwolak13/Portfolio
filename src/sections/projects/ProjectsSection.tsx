@@ -9,7 +9,7 @@ export default function ProjectsSection() {
       <ProjectsShowcase />
 
       <div
-        className="absolute right-0 bottom-0 font-geist font-black select-none pointer-events-none text-white hidden md:block"
+        className="absolute right-0 bottom-0 font-display font-black select-none pointer-events-none text-white hidden md:block"
         style={{ fontSize: '20vw', opacity: 0.015, lineHeight: 0.85 }}
       >
         WORK

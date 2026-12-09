@@ -25,7 +25,7 @@ function ProjectLinks({ project, isLabelled = false }: { project: ProjectsProps;
           className={`flex items-center gap-2 text-[#e8e5df]/40 ${hover} transition-colors duration-200`}
         >
           <Icon className="w-4 h-4" />
-          {isLabelled && <span className="font-liber text-[10px] tracking-[0.3em] uppercase">{label}</span>}
+          {isLabelled && <span className="font-label text-[10px] tracking-[0.3em] uppercase">{label}</span>}
         </a>
       ))}
     </div>
@@ -40,7 +40,7 @@ function EraToggle({ era, onChange }: { era: Era; onChange: (era: Era) => void }
           key={value}
           type="button"
           onClick={() => onChange(value)}
-          className={`font-liber text-[10px] tracking-[0.35em] uppercase pb-1 border-b transition-colors duration-300 ${
+          className={`font-label text-[10px] tracking-[0.35em] uppercase pb-1 border-b transition-colors duration-300 ${
             era === value
               ? 'text-[#e8e5df]/85 border-blue-400'
               : 'text-[#e8e5df]/25 border-transparent hover:text-[#e8e5df]/55'
@@ -63,7 +63,7 @@ function ProjectImage({ project, className = '' }: { project: ProjectsProps; cla
       className={`w-full h-full flex items-end p-6 bg-[#0f0f0f] ${className}`}
       style={{ background: 'radial-gradient(circle at 80% 20%, rgba(96,165,250,0.14), #0f0f0f 65%)' }}
     >
-      <span className="font-geist font-black text-[#e8e5df]/15 leading-none" style={{ fontSize: 'clamp(2rem, 4vw, 4rem)' }}>
+      <span className="font-display font-black text-[#e8e5df]/15 leading-none" style={{ fontSize: 'clamp(2rem, 4vw, 4rem)' }}>
         {project.name}
       </span>
     </div>
@@ -76,7 +76,7 @@ function StackTags({ stack }: { stack: string[] }) {
       {stack.map(tech => (
         <span
           key={tech}
-          className="font-liber text-[9px] tracking-wider px-2 py-0.5 rounded-sm text-[#e8e5df]/35"
+          className="font-label text-[9px] tracking-wider px-2 py-0.5 rounded-sm text-[#e8e5df]/35"
           style={{ border: '1px solid rgba(232,229,223,0.09)' }}
         >
           {tech}
@@ -90,15 +90,15 @@ function SectionLabel() {
   return (
     <div className="flex items-center gap-4">
       <div className="w-8 h-px bg-blue-400/40" />
-      <span className="font-liber text-[10px] text-blue-400/50 tracking-[0.45em] uppercase">Work</span>
-      <span className="font-liber text-[9px] text-[#e8e5df]/15 tracking-widest ml-auto">04 / 05</span>
+      <span className="font-label text-[10px] text-blue-400/50 tracking-[0.45em] uppercase">Work</span>
+      <span className="font-label text-[9px] text-[#e8e5df]/15 tracking-widest ml-auto">04 / 05</span>
     </div>
   );
 }
 
 function Manifesto({ className = '' }: { className?: string }) {
   return (
-    <p className={`font-geist text-[#e8e5df]/40 text-sm leading-[1.8] max-w-md ${className}`}>
+    <p className={`font-display text-[#e8e5df]/40 text-sm leading-[1.8] max-w-md ${className}`}>
       In the AI era, writing code is the easy part. <span className="text-[#e8e5df]/75">Creativity comes first</span>.
     </p>
   );

@@ -35,7 +35,7 @@ export default function HeroSection() {
         style={{ right: '33vw', top: '28%', ...p(62) }} />
 
       <div
-        className="absolute right-0 bottom-0 font-geist font-black select-none pointer-events-none text-white hidden md:block"
+        className="absolute right-0 bottom-0 font-display font-black select-none pointer-events-none text-white hidden md:block"
         style={{ fontSize: '30vw', opacity: 0.018, lineHeight: 0.85 }}
       >
         DZ
@@ -44,13 +44,13 @@ export default function HeroSection() {
       <div className="relative z-10 pl-8 pr-8 md:pl-14 md:pr-14 lg:pl-28 lg:pr-20 py-20 md:py-0 w-full md:w-1/2">
         <div className="flex items-center gap-4 mb-8">
           <div className="w-6 md:w-8 h-px bg-blue-400/40" />
-          <span className="font-liber text-[10px] text-blue-400/50 tracking-[0.4em] uppercase">
+          <span className="font-label text-[10px] text-blue-400/50 tracking-[0.4em] uppercase">
             01 — Portfolio {new Date().getFullYear()}
           </span>
         </div>
 
         <h1
-          className="font-geist font-black text-[#e8e5df] leading-[0.87] tracking-tight mb-8"
+          className="font-display font-black text-[#e8e5df] leading-[0.87] tracking-tight mb-8"
           style={{ fontSize: 'clamp(3rem, 7vw, 7.5rem)' }}
         >
           Dawid<br />
@@ -60,17 +60,17 @@ export default function HeroSection() {
         </h1>
 
         <div className="flex items-center gap-3 mb-8">
-          <span className="font-liber text-[#e8e5df]/22 text-base">~$</span>
+          <span className="font-label text-[#e8e5df]/22 text-base">~$</span>
           <TypingEffect
             texts={['WebDev', 'Frontend Dev', 'Backend Dev', 'GameDev']}
             typingSpeed={120}
             deletingSpeed={55}
             pauseDuration={2400}
-            className="font-liber text-base text-[#e8e5df]/45 tracking-widest"
+            className="font-label text-base text-[#e8e5df]/45 tracking-widest"
           />
         </div>
 
-        <p className="font-liber text-[11px] text-[#e8e5df]/22 leading-loose tracking-wider mb-8">
+        <p className="font-label text-[11px] text-[#e8e5df]/22 leading-loose tracking-wider mb-8">
           CS student · Junior React Developer at HTRI<br />
           Based in Lublin, Poland
         </p>
@@ -81,19 +81,19 @@ export default function HeroSection() {
             <div className="relative w-1.5 h-1.5 rounded-full bg-green-400"
               style={{ boxShadow: '0 0 8px rgba(74,222,128,0.9)' }} />
           </div>
-          <span className="font-liber text-[9px] text-[#e8e5df]/30 tracking-[0.4em]">AVAILABLE</span>
+          <span className="font-label text-[9px] text-[#e8e5df]/30 tracking-[0.4em]">AVAILABLE</span>
           <span
-            className="font-liber text-[9px] tracking-[0.4em]"
+            className="font-label text-[9px] tracking-[0.4em]"
             style={{ color: 'rgb(96,165,250)', textShadow: '0 0 14px rgba(96,165,250,0.55)' }}
           >
             OPEN TO WORK
           </span>
         </div>
 
-        <span className="font-liber text-[9px] text-[#e8e5df]/12 tracking-[0.4em] hidden md:block">SCROLL →</span>
+        <span className="font-label text-[9px] text-[#e8e5df]/12 tracking-[0.4em] hidden md:block">SCROLL →</span>
       </div>
 
-      <div className="absolute top-6 right-6 md:top-8 md:right-40 font-liber text-[10px] text-[#e8e5df]/15 tracking-widest">
+      <div className="absolute top-6 right-6 md:top-8 md:right-40 font-label text-[10px] text-[#e8e5df]/15 tracking-widest">
         01 / 05
       </div>
     </section>
