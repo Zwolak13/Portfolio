@@ -3,6 +3,9 @@ import OOL_HOVER_IMG from '../assets/IMG/ool1.png';
 import YAMA_IMG from '../assets/IMG/yama1.webp';
 import YAMA_HOVER_IMG from '../assets/IMG/yama2.webp';
 import MARRAM_IMG from '../assets/IMG/marram1.webp';
+import CARLEX_IMG from '../assets/IMG/carlex.png';
+import SHOPLIFTER_IMG from '../assets/IMG/Shoplifter.png';
+import YAMSP_IMG from '../assets/IMG/yamsp.png';
 import VEGGIE_IMG from '../assets/IMG/veggieheist.webp';
 
 interface ProjectsProps {
@@ -86,18 +89,21 @@ const oldProjects: ProjectsProps[] = [
   {
     name: 'ShopLifter',
     descritpion: 'Web application for managing shopping lists',
+    image: SHOPLIFTER_IMG,
     github_link: 'https://github.com/Zwolak13/ShopLifter',
     stack: ['React', 'Tailwind', 'Java', 'Spring Boot', 'Gradle'],
   },
   {
     name: 'YAMSP',
     descritpion: 'Movie search app powered by TMDB API',
+    image: YAMSP_IMG,
     github_link: 'https://github.com/Zwolak13/MovieSearch',
     stack: ['React', 'TypeScript', 'React Query', 'React Router', 'Vite'],
   },
   {
     name: 'Carlex',
     descritpion: 'Flexbox Froggy-inspired app for learning CSS flexbox interactively',
+    image: CARLEX_IMG,
     github_link: 'https://github.com/Zwolak13/Carlex',
     stack: ['React', 'Tailwind', 'JavaScript', 'Vite'],
   },
