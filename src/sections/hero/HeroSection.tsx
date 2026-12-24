@@ -1,7 +1,28 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import TypingEffect from '../../utils/TypingEffect';
 
-export default function HeroSection() {
+const SECRET_TAPS = 5;
+const TAP_WINDOW_MS = 600;
+
+interface HeroSectionProps {
+  onSecret: () => void;
+}
+
+export default function HeroSection({ onSecret }: HeroSectionProps) {
+  const tapsRef = useRef({ count: 0, last: 0 });
+
+  // Easter egg for touch devices, where there is no keyboard: tap the name 5 times quickly.
+  const onNameTap = () => {
+    const now = Date.now();
+    const taps = tapsRef.current;
+    taps.count = now - taps.last < TAP_WINDOW_MS ? taps.count + 1 : 1;
+    taps.last = now;
+    if (taps.count === SECRET_TAPS) {
+      taps.count = 0;
+      onSecret();
+    }
+  };
+
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -50,7 +71,8 @@ export default function HeroSection() {
         </div>
 
         <h1
-          className="font-display font-black text-[#e8e5df] leading-[0.87] tracking-tight mb-8"
+          onClick={onNameTap}
+          className="select-none touch-manipulation font-display font-black text-[#e8e5df] leading-[0.87] tracking-tight mb-8"
           style={{ fontSize: 'clamp(3rem, 7vw, 7.5rem)' }}
         >
           Dawid<br />

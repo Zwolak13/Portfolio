@@ -1,5 +1,7 @@
-import { useEffect, useState, useRef } from 'react';
+import { useCallback, useEffect, useState, useRef } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import CustomCursor from './components/CustomCursor';
+import EasterEgg from './components/EasterEgg';
 import HeroSection from './sections/hero/HeroSection';
 import AboutSection from './sections/about/AboutSection';
 import StackSection from './sections/stack/StackSection';
@@ -9,11 +11,29 @@ import ContactSection from './sections/contact/ContactSection';
 const SECTIONS = 5;
 const TRANSITION = 'transform 0.85s cubic-bezier(0.76, 0, 0.24, 1)';
 const NAV = ['INTRO', 'ABOUT', 'STACK', 'WORK', 'CONTACT'];
+const SECRET_WORDS = ['claude', 'gemini'];
 
 export default function App() {
   const [panel, setPanel] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
+  const [eggOpen, setEggOpen] = useState(false);
   const lockedRef = useRef(false);
+
+  const openEgg = useCallback(() => setEggOpen(true), []);
+  const closeEgg = useCallback(() => setEggOpen(false), []);
+
+  // Easter egg: type "claude" or "gemini" anywhere on the page.
+  useEffect(() => {
+    if (eggOpen) return;
+    let typed = '';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
+      typed = (typed + e.key.toLowerCase()).slice(-10);
+      if (SECRET_WORDS.some(word => typed.endsWith(word))) openEgg();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [eggOpen, openEgg]);
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);
@@ -24,7 +44,7 @@ export default function App() {
 
   useEffect(() => {
     if (isMobile) {
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = eggOpen ? 'hidden' : 'auto';
       document.body.style.cursor = 'auto';
     } else {
       document.body.style.overflow = 'hidden';
@@ -34,14 +54,14 @@ export default function App() {
       document.body.style.overflow = '';
       document.body.style.cursor = '';
     };
-  }, [isMobile]);
+  }, [isMobile, eggOpen]);
 
   const goTo = (i: number) => {
     setPanel(Math.max(0, Math.min(SECTIONS - 1, i)));
   };
 
   useEffect(() => {
-    if (isMobile) return;
+    if (isMobile || eggOpen) return;
     const onWheel = (e: WheelEvent) => {
       const scroller = e.target instanceof Element ? e.target.closest('.inner-scroll') : null;
       if (scroller && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
@@ -58,33 +78,36 @@ export default function App() {
     };
     window.addEventListener('wheel', onWheel, { passive: false });
     return () => window.removeEventListener('wheel', onWheel);
-  }, [isMobile]);
+  }, [isMobile, eggOpen]);
 
   useEffect(() => {
-    if (isMobile) return;
+    if (isMobile || eggOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight') { e.preventDefault(); goTo(panel + 1); }
       if (e.key === 'ArrowLeft')  { e.preventDefault(); goTo(panel - 1); }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isMobile, panel]);
+  }, [isMobile, eggOpen, panel]);
 
   const sections = [
-    <HeroSection key="hero" />,
+    <HeroSection key="hero" onSecret={openEgg} />,
     <AboutSection key="about" />,
     <StackSection key="stack" />,
     <ProjectsSection key="projects" />,
     <ContactSection key="contact" />,
   ];
 
+  const egg = <AnimatePresence>{eggOpen && <EasterEgg onClose={closeEgg} />}</AnimatePresence>;
+
   if (isMobile) {
-    return <main style={{ background: '#090909' }}>{sections}</main>;
+    return <main style={{ background: '#090909' }}>{sections}{egg}</main>;
   }
 
   return (
     <div style={{ width: '100vw', height: '100vh', overflow: 'hidden', background: '#090909' }}>
       <CustomCursor />
+      {egg}
 
       <nav style={{
         position: 'fixed', right: 28, top: '50%', transform: 'translateY(-50%)',
