@@ -1,3 +1,5 @@
+import DRIVE_IMG from '../assets/IMG/letsdrive1.webp';
+import DRIVE_HOVER_IMG from '../assets/IMG/letsdrive2.webp';
 import OOL_IMG from '../assets/IMG/ool2.webp';
 import OOL_HOVER_IMG from '../assets/IMG/ool1.png';
 import YAMA_IMG from '../assets/IMG/yama1.webp';
@@ -23,6 +25,15 @@ interface ProjectsProps {
 }
 
 const currentProjects: ProjectsProps[] = [
+  {
+    name: "Let's Drive",
+    descritpion: 'A driving simulator set in a city and its outskirts, with the radio on',
+    long_description:
+      'A first-person driving simulator through the city and the roads around it. Put some music on in the background, or switch the radio off and just listen to the engine, the rain and the street outside. Time of day and weather are taken from the real world.',
+    image: DRIVE_IMG,
+    hover_image: DRIVE_HOVER_IMG,
+    stack: ['Next.js', 'Three.js', 'React Three Fiber', 'Zustand', 'Audio'],
+  },
   {
     name: 'Out of Line',
     descritpion: 'An interactive, Escher-inspired piece about being different',
