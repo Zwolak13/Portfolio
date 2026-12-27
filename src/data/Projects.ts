@@ -1,3 +1,5 @@
+import FIBI_IMG from '../assets/IMG/fibi1.png';
+import FIBI_HOVER_IMG from '../assets/IMG/fibi2.png';
 import DRIVE_IMG from '../assets/IMG/letsdrive1.webp';
 import DRIVE_HOVER_IMG from '../assets/IMG/letsdrive2.webp';
 import OOL_IMG from '../assets/IMG/ool2.webp';
@@ -25,6 +27,16 @@ interface ProjectsProps {
 }
 
 const currentProjects: ProjectsProps[] = [
+  {
+    name: 'Fibi',
+    descritpion: 'A 3D cel-shaded desktop pet overlay featuring three cats with their own personalities',
+    long_description:
+      'A click-through, always-on-top desktop companion for Windows and macOS built with custom WebGL2/GLSL 3D sculpted meshes. Switch between Fibi, Ozzy and Uliana — each with distinct anatomy, animations and system reactions: headphones for music, hot CPU props, window interactions, multi-monitor hops and signed Ed25519 auto-updates.',
+    image: FIBI_IMG,
+    hover_image: FIBI_HOVER_IMG,
+    github_link: 'https://github.com/Zwolak13/Fibi-desktop-pet',
+    stack: ['Electron', 'WebGL2', 'GLSL', 'JavaScript', 'Desktop'],
+  },
   {
     name: "Let's Drive",
     descritpion: 'A driving simulator set in a city and its outskirts, with the radio on',
