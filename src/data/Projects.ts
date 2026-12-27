@@ -31,10 +31,10 @@ const currentProjects: ProjectsProps[] = [
     name: 'Fibi',
     descritpion: 'A 3D cel-shaded desktop pet overlay featuring three cats with their own personalities',
     long_description:
-      'A click-through, always-on-top desktop companion for Windows and macOS built with custom WebGL2/GLSL 3D sculpted meshes. Switch between Fibi, Ozzy and Uliana — each with distinct anatomy, animations and system reactions: headphones for music, hot CPU props, window interactions, multi-monitor hops and signed Ed25519 auto-updates.',
+      'A click-through, always-on-top desktop companion for Windows and macOS built with custom WebGL2/GLSL 3D sculpted meshes. Switch between Fibi, Ozzy and Uliana, each with distinct anatomy, animations and system reactions: headphones for music, hot CPU props, window interactions, multi-monitor hops and signed Ed25519 auto-updates.',
     image: FIBI_IMG,
     hover_image: FIBI_HOVER_IMG,
-    github_link: 'https://github.com/Zwolak13/Fibi-desktop-pet',
+    github_link: 'https://github.com/Zwolak13/Fibi-App',
     stack: ['Electron', 'WebGL2', 'GLSL', 'JavaScript', 'Desktop'],
   },
   {
